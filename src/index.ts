@@ -90,10 +90,10 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // ─── Start Server ────────────────────────────────────────────
-function start(): void {
-  // Initialize database
-  initializeDatabase();
+// Initialize database eagerly for serverless environments
+initializeDatabase();
 
+function start(): void {
   app.listen(APP_CONFIG.PORT, () => {
     logger.info(`🚀 Mental Wellness Tracker server running`, {
       port: APP_CONFIG.PORT,
@@ -126,6 +126,9 @@ process.on('SIGTERM', () => {
   process.exit(0);
 });
 
-start();
+// Only start the server listening if not in Vercel environment
+if (!process.env.VERCEL) {
+  start();
+}
 
 export default app;

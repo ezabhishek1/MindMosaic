@@ -12,7 +12,7 @@ export const APP_CONFIG = {
 } as const;
 
 export const DB_CONFIG = {
-  DATABASE_PATH: process.env.DATABASE_PATH || './data/wellness.db',
+  DATABASE_PATH: process.env.DATABASE_PATH || (process.env.VERCEL ? '/tmp/wellness.db' : './data/wellness.db'),
 } as const;
 
 export const AUTH_CONFIG = {
