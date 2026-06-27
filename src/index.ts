@@ -74,7 +74,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 // ─── Serve Frontend (Production) ─────────────────────────────
-const frontendPath = path.join(__dirname, '../frontend/dist');
+const frontendPath = path.join(__dirname, '../dist/client');
 app.use(express.static(frontendPath));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) {
